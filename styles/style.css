@@ -133,7 +133,7 @@ video {
   text-underline-offset: 5px;
 }
 
-/* Обводка лейбла только у чекбоксов при фокусе */
+/* Обводка фокуса только для чекбоксов (label вокруг чекбокса) */
 .search-form__checkbox-list .search-form__label:has(:focus-visible) {
   outline: 1px solid #fff;
   outline-offset: 1px;
@@ -160,11 +160,11 @@ video {
   font-size: inherit;
 }
 
+/* Обводка фокуса вокруг самого инпута */
 .search-form__textfield:focus {
   outline: none;
 }
 
-/* Обводка самого инпута при focus-visible */
 .search-form__textfield:focus-visible {
   outline: 1px solid #fff;
   outline-offset: 1px;
@@ -316,16 +316,16 @@ video {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 10px;
 }
 
-/* Контейнер описания: сжимается, чтобы заголовок мог обрезаться */
+/* Контейнер для заголовка и описания — нужен min-inline-size: 0,
+   чтобы флекс-элемент сжимался и работал text-overflow: ellipsis */
 .content__video-card-description-container {
-  flex-grow: 1;
   min-inline-size: 0;
-  overflow: hidden;
+  flex: 1 1 auto;
 }
 
-/* Длинный заголовок обрезается многоточием */
 .content__video-card-title {
   padding: 2px 2px 5px;
   color: #fff;
@@ -356,6 +356,7 @@ video {
   block-size: 103px;
   object-fit: cover;
   object-position: center;
+  flex: 0 0 auto;
 }
 
 /* КНОПКА "ПОКАЗАТЬ ЕЩЕ" */
